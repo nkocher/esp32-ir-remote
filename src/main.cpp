@@ -25,7 +25,7 @@ decode_results results;
 void setup() {
     // Initialize serial for debugging (via UART port)
     Serial.begin(115200);
-    delay(1000);  // Give serial time to initialize
+    delay(1000);  // Brief delay for serial to initialize
 
     Serial.println();
     Serial.println("=================================");

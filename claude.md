@@ -16,14 +16,12 @@ Building a Flirc-style IR receiver that converts infrared remote signals to USB 
 
 ## Development Status
 
-### Current Phase: Setup
+### Current Phase: Phase 1 MVP
 - [x] PlatformIO project created
-- [ ] Basic blink test working
-- [ ] IR receiver test working
-- [ ] USB HID test working
+- [x] IR receiver test working
 
 ### Phase 1: Basic IR + USB HID (MVP)
-- [ ] IR receiving with IRremoteESP8266
+- [x] IR receiving with IRremoteESP8266
 - [ ] USB HID keyboard output
 - [ ] Hardcoded test mappings
 - [ ] End-to-end test: remote → keystroke
@@ -48,8 +46,8 @@ Building a Flirc-style IR receiver that converts infrared remote signals to USB 
 ## Architecture Notes
 - Using IRremoteESP8266 library for decoding IR signals from multiple remote protocols
 - USB HID via TinyUSB (built into ESP32-S3 Arduino framework)
-- UART port used for serial debugging during development
-- OTG port will become USB HID keyboard device
+- UART port used for serial debugging during development (CDC_ON_BOOT=0)
+- OTG port will become USB HID keyboard device (USB_MODE=1 enables TinyUSB)
 
 ## Known Issues / Bugs
 (Track issues here as they arise)
@@ -68,6 +66,6 @@ Building a Flirc-style IR receiver that converts infrared remote signals to USB 
 - `test/` - Test files (empty for now)
 
 ## Testing Notes
-- Build successful: RAM 6.0% (19684/327680 bytes), Flash 10.4% (347945/3342336 bytes)
-- Ready to test IR receiver - connect board via UART port, open serial monitor at 115200 baud
-- Point remote at IR receiver and press buttons to see decoded codes
+- IR receiver tested and working - decodes multiple protocols (NEC, Samsung, Sony, etc.)
+- Serial output via UART port at 115200 baud
+- Build size: RAM ~6%, Flash ~10%
