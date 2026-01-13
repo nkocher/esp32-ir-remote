@@ -20,10 +20,10 @@ Building a Flirc-style IR receiver that converts infrared remote signals to USB 
 - [x] PlatformIO project created
 - [x] IR receiver test working
 
-### Phase 1: Basic IR + USB HID (MVP)
+### Phase 1: Basic IR + USB HID (MVP) - COMPLETE
 - [x] IR receiving with IRremoteESP8266
 - [x] USB HID keyboard output
-- [ ] Hardcoded test mappings
+- [x] Hardcoded test mappings (RC6 remote)
 - [x] End-to-end test: remote → keystroke
 
 ### Phase 2: Storage + Basic Web UI
@@ -47,7 +47,9 @@ Building a Flirc-style IR receiver that converts infrared remote signals to USB 
 - Using IRremoteESP8266 library for decoding IR signals from multiple remote protocols
 - USB HID via TinyUSB (built into ESP32-S3 Arduino framework)
 - UART port used for serial debugging during development (CDC_ON_BOOT=0)
-- OTG port will become USB HID keyboard device (USB_MODE=1 enables TinyUSB)
+- OTG port is USB HID keyboard device (USB_MODE=1 enables TinyUSB)
+- RC6 protocol: uses 12-bit command mask to ignore toggle bit
+- 250ms debounce prevents duplicate keystrokes from IR repeats
 
 ## Known Issues / Bugs
 (Track issues here as they arise)
@@ -60,10 +62,21 @@ Building a Flirc-style IR receiver that converts infrared remote signals to USB 
 
 ## Files Overview
 - `platformio.ini` - PlatformIO configuration with ESP32-S3 USB settings
-- `src/main.cpp` - Main application (currently IR receiver test)
+- `src/main.cpp` - Main application with IR-to-HID mapping
 - `include/` - Header files (empty for now)
 - `lib/` - Project-specific libraries (empty for now)
 - `test/` - Test files (empty for now)
+
+## Current Key Mappings (RC6 Remote)
+| IR Code | Key | Kodi Action |
+|---------|-----|-------------|
+| 0x41E | Up Arrow | Navigate up |
+| 0x41F | Down Arrow | Navigate down |
+| 0x420 | Left Arrow | Navigate left |
+| 0x421 | Right Arrow | Navigate right |
+| 0x422 | Enter | Select |
+| 0x423 | Backspace | Go back |
+| 0x418 | Space | Play/Pause |
 
 ## Testing Notes
 - IR receiver tested and working - decodes multiple protocols (NEC, Samsung, Sony, etc.)
