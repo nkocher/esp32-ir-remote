@@ -22,9 +22,9 @@ Building a Flirc-style IR receiver that converts infrared remote signals to USB 
 
 ### Phase 1: Basic IR + USB HID (MVP)
 - [x] IR receiving with IRremoteESP8266
-- [ ] USB HID keyboard output
+- [x] USB HID keyboard output
 - [ ] Hardcoded test mappings
-- [ ] End-to-end test: remote → keystroke
+- [x] End-to-end test: remote → keystroke
 
 ### Phase 2: Storage + Basic Web UI
 - [ ] NVS storage for mappings
@@ -67,5 +67,7 @@ Building a Flirc-style IR receiver that converts infrared remote signals to USB 
 
 ## Testing Notes
 - IR receiver tested and working - decodes multiple protocols (NEC, Samsung, Sony, etc.)
+- USB HID keyboard working - sends keystrokes to connected host via OTG port
 - Serial output via UART port at 115200 baud
-- Build size: RAM ~6%, Flash ~10%
+- Build size: RAM ~10%, Flash ~12%
+- macOS shows keyboard setup wizard on first connect - can be dismissed with Escape
